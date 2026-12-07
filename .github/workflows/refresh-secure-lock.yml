@@ -1,8 +1,7 @@
 name: Refresh secure core lock
 
 on:
-  push:
-    branches: [fix/secure-apn-php84]
+  workflow_dispatch:
 
 permissions:
   contents: read
