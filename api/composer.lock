@@ -2151,12 +2151,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/casottileandro/core-api.git",
-                "reference": "8f79ccd5049ae0881206e70f4c31cdf30ec5ebd2"
+                "reference": "6653089fda86000528d8e57a06f7fa5c4c3dee06"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/casottileandro/core-api/zipball/8f79ccd5049ae0881206e70f4c31cdf30ec5ebd2",
-                "reference": "8f79ccd5049ae0881206e70f4c31cdf30ec5ebd2",
+                "url": "https://api.github.com/repos/casottileandro/core-api/zipball/6653089fda86000528d8e57a06f7fa5c4c3dee06",
+                "reference": "6653089fda86000528d8e57a06f7fa5c4c3dee06",
                 "shasum": ""
             },
             "require": {
@@ -2299,7 +2299,7 @@
             "support": {
                 "source": "https://github.com/casottileandro/core-api/tree/fix/secure-apn-dependencies"
             },
-            "time": "2026-12-07T22:45:33+00:00"
+            "time": "2026-12-07T23:03:57+00:00"
         },
         {
             "name": "fleetbase/countries",
@@ -2764,12 +2764,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/casottileandro/storefront.git",
-                "reference": "1403dec6d60909d241b19d5db65509ecdf35a7e7"
+                "reference": "b8992cd6fa04e429645ac9eb1762fbfedd2e6512"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/casottileandro/storefront/zipball/1403dec6d60909d241b19d5db65509ecdf35a7e7",
-                "reference": "1403dec6d60909d241b19d5db65509ecdf35a7e7",
+                "url": "https://api.github.com/repos/casottileandro/storefront/zipball/b8992cd6fa04e429645ac9eb1762fbfedd2e6512",
+                "reference": "b8992cd6fa04e429645ac9eb1762fbfedd2e6512",
                 "shasum": ""
             },
             "require": {
@@ -2875,7 +2875,7 @@
             "support": {
                 "source": "https://github.com/casottileandro/storefront/tree/fix/secure-apn-php84"
             },
-            "time": "2026-12-07T22:42:46+00:00"
+            "time": "2026-12-07T23:00:53+00:00"
         },
         {
             "name": "fleetbase/twilio",
