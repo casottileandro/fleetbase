@@ -29,7 +29,7 @@ jobs:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: composer config --global github-oauth.github.com "$TOKEN"
       - name: Resolve upgraded core and notification dependencies
-        run: composer update fleetbase/core-api laravel-notification-channels/apn edamov/pushok web-token/jwt-library -W --no-install --no-scripts --no-progress --no-interaction
+        run: composer update -W --no-install --no-scripts --no-progress --no-interaction
       - name: Audit resolved lock
         run: composer audit --locked
       - name: Upload proposed lock for review
