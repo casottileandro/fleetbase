@@ -58,6 +58,22 @@ class CorePlatformTest extends TestCase
         ], $platform['conflict']);
     }
 
+    public function test_it_exposes_an_explicit_composer_alias_to_extensions(): void
+    {
+        $api = $this->makeCore(
+            installed: ['packages' => [
+                ['name' => 'fleetbase/core-api', 'version' => 'dev-fix/secure-apn-dependencies', 'version_normalized' => 'dev-fix/secure-apn-dependencies'],
+            ]],
+            require: ['php' => '^8.4', 'fleetbase/core-api' => 'dev-fix/secure-apn-dependencies as 2.0.6']
+        );
+
+        $platform = CorePlatform::describe($api);
+        $this->assertSame(
+            'dev-fix/secure-apn-dependencies || 2.0.6',
+            ((array) $platform['provide'])['fleetbase/core-api']
+        );
+    }
+
     public function test_it_reads_the_older_installed_json_list_and_falls_back_to_the_lock(): void
     {
         $listed = $this->makeCore(installed: [['name' => 'acme/listed', 'version' => '1.0.0', 'version_normalized' => '1.0.0.0']], require: []);
