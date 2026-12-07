@@ -32,9 +32,17 @@ jobs:
         run: composer update -W --no-install --no-scripts --no-progress --no-interaction
       - name: Audit resolved lock
         run: composer audit --locked
+      - name: Install core and refresh extension locks
+        run: |
+          cp .env.example .env
+          composer install --prefer-dist --no-progress --no-interaction
+          ../.github/scripts/stack-extensions.sh refresh
       - name: Upload proposed lock for review
         uses: actions/upload-artifact@v4
         with:
           name: secure-api-composer-lock
-          path: api/composer.lock
+          path: |
+            api/composer.lock
+            api/extensions/composer.lock
+            .github/stacks/*/extensions/composer.lock
           if-no-files-found: error
