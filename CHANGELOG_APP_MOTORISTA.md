@@ -11,3 +11,8 @@
 
 - Com o lock inicial seguro, a instalação Docker e a construção da imagem passaram; migrações completas e sandbox passaram no MySQL 8.0 e 8.4. O teste da API interrompeu antes da suíte porque os locks de extensão antigos estavam defasados. Esses locks já foram sincronizados e uma nova execução de API ainda precisa confirmar os testes e a cobertura.
 - O Storefront instalou e passou na auditoria, mas sua suíte unitária encontrou falhas de fixture SQLite e expectativas QPay; isso segue bloqueando a publicação da atualização completa.
+
+## Ajustes de CI — 7 de dezembro de 2026
+
+- Coberto por teste o alias Composer exposto às extensões. A execução anterior migrou MySQL 8.0/8.4 e executou a suíte, mas ficou em 99,78% de cobertura (461/462 linhas); a nova execução ainda está em andamento.
+- Atualizado `api/composer.lock` com o Core API corrigido na revisão `6653089f`. A geração do lock passou na auditoria (execução 47939984894) e agora é acionada manualmente.
