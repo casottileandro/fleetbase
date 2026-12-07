@@ -18,9 +18,9 @@
         }
     ],
     "require": {
-        "php": ">=8.2 <8.5",
+        "php": ">=8.4 <8.5",
         "appstract/laravel-opcache": "^4.0",
-        "fleetbase/core-api": "^2.0.6",
+        "fleetbase/core-api": "dev-fix/secure-apn-dependencies as 2.0.6",
         "fleetbase/ai": "^0.1.0",
         "fleetbase/fleetops-api": "^0.7.4",
         "fleetbase/registry-bridge": "^0.4.3",
@@ -120,6 +120,12 @@
             "php-http/discovery": true
         }
     },
+    "repositories": [
+        {
+            "type": "vcs",
+            "url": "https://github.com/casottileandro/core-api"
+        }
+    ],
     "minimum-stability": "dev",
     "prefer-stable": true
 }
