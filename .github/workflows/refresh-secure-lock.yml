@@ -1,0 +1,36 @@
+name: Refresh secure core lock
+
+on:
+  push:
+    branches: [fix/secure-apn-php84]
+
+permissions:
+  contents: read
+
+jobs:
+  lock:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: api
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, xml, gd, zip, pdo_mysql, sockets, intl, bcmath, gmp
+          coverage: none
+      - name: Authenticate public GitHub downloads
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: composer config --global github-oauth.github.com "$TOKEN"
+      - name: Resolve upgraded core and notification dependencies
+        run: composer update fleetbase/core-api laravel-notification-channels/apn edamov/pushok web-token/jwt-library -W --no-install --no-scripts --no-progress --no-interaction
+      - name: Audit resolved lock
+        run: composer audit --locked
+      - name: Upload proposed lock for review
+        uses: actions/upload-artifact@v4
+        with:
+          name: secure-api-composer-lock
+          path: api/composer.lock
+          if-no-files-found: error
