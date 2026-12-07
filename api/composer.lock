@@ -2151,12 +2151,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/casottileandro/core-api.git",
-                "reference": "1bd05807036055d1ab7f7b116924511398f80a15"
+                "reference": "8f79ccd5049ae0881206e70f4c31cdf30ec5ebd2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/casottileandro/core-api/zipball/1bd05807036055d1ab7f7b116924511398f80a15",
-                "reference": "1bd05807036055d1ab7f7b116924511398f80a15",
+                "url": "https://api.github.com/repos/casottileandro/core-api/zipball/8f79ccd5049ae0881206e70f4c31cdf30ec5ebd2",
+                "reference": "8f79ccd5049ae0881206e70f4c31cdf30ec5ebd2",
                 "shasum": ""
             },
             "require": {
@@ -2299,7 +2299,7 @@
             "support": {
                 "source": "https://github.com/casottileandro/core-api/tree/fix/secure-apn-dependencies"
             },
-            "time": "2026-12-07T22:30:02+00:00"
+            "time": "2026-12-07T22:45:33+00:00"
         },
         {
             "name": "fleetbase/countries",
@@ -2764,16 +2764,16 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/casottileandro/storefront.git",
-                "reference": "2eb80b0fb81fb39d9d9729cebdc9feb8cb784bea"
+                "reference": "1403dec6d60909d241b19d5db65509ecdf35a7e7"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/casottileandro/storefront/zipball/2eb80b0fb81fb39d9d9729cebdc9feb8cb784bea",
-                "reference": "2eb80b0fb81fb39d9d9729cebdc9feb8cb784bea",
+                "url": "https://api.github.com/repos/casottileandro/storefront/zipball/1403dec6d60909d241b19d5db65509ecdf35a7e7",
+                "reference": "1403dec6d60909d241b19d5db65509ecdf35a7e7",
                 "shasum": ""
             },
             "require": {
-                "fleetbase/core-api": "^2.0",
+                "fleetbase/core-api": "dev-fix/secure-apn-dependencies as 2.0.6",
                 "fleetbase/fleetops-api": "^0.7.0",
                 "geocoder-php/google-maps-places-provider": "^1.4",
                 "laravel-notification-channels/apn": "^6.5",
@@ -2875,7 +2875,7 @@
             "support": {
                 "source": "https://github.com/casottileandro/storefront/tree/fix/secure-apn-php84"
             },
-            "time": "2026-12-07T22:34:23+00:00"
+            "time": "2026-12-07T22:42:46+00:00"
         },
         {
             "name": "fleetbase/twilio",
