@@ -16,3 +16,5 @@
 
 - Coberto por teste o alias Composer exposto às extensões. A execução anterior migrou MySQL 8.0/8.4 e executou a suíte, mas ficou em 99,78% de cobertura (461/462 linhas); a nova execução ainda está em andamento.
 - Atualizado `api/composer.lock` com o Core API corrigido na revisão `6653089f`. A geração do lock passou na auditoria (execução 47939984894) e agora é acionada manualmente.
+
+- A API CI 47946778878 concluiu com sucesso: migrações MySQL 8.0/8.4, testes PHP e cobertura integral exigida pelo projeto. A imagem Docker havia passado no teste anterior; ainda falta testar um envio APNs real e resolver a suíte do Storefront antes de publicar.
