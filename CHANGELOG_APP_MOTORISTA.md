@@ -18,3 +18,7 @@
 - Atualizado `api/composer.lock` com o Core API corrigido na revisão `6653089f`. A geração do lock passou na auditoria (execução 47939984894) e agora é acionada manualmente.
 
 - A API CI 47946778878 concluiu com sucesso: migrações MySQL 8.0/8.4, testes PHP e cobertura integral exigida pelo projeto. A imagem Docker havia passado no teste anterior; ainda falta testar um envio APNs real e resolver a suíte do Storefront antes de publicar.
+
+## CI confirmado — 8 de dezembro de 2026
+
+- Na revisão mais recente, API CI 47947709010, teste de instalação Docker 47947708965, Fleetbase CI 47947709084 e Console CI 47947708959 passaram. A atualização segura do Core API está validada em CI; envio APNs real e suíte Storefront ainda pendentes.
