@@ -22,3 +22,5 @@
 ## CI confirmado — 8 de dezembro de 2026
 
 - Na revisão mais recente, API CI 47947709010, teste de instalação Docker 47947708965, Fleetbase CI 47947709084 e Console CI 47947708959 passaram. A atualização segura do Core API está validada em CI; envio APNs real e suíte Storefront ainda pendentes.
+
+- O Storefront corrigiu suas fixtures SQLite e o PHP CI 47957389690 passou, incluindo cobertura. A cadeia de Composer e seus testes automatizados estão verdes; resta validar envio APNs real e o comportamento integrado dos aplicativos antes de mesclar ou publicar.
