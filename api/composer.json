@@ -18,14 +18,14 @@
         }
     ],
     "require": {
-        "php": ">=8.2 <8.5",
+        "php": ">=8.4 <8.5",
         "appstract/laravel-opcache": "^4.0",
-        "fleetbase/core-api": "^2.0.6",
+        "fleetbase/core-api": "dev-fix/secure-apn-dependencies as 2.0.6",
         "fleetbase/ai": "^0.1.0",
         "fleetbase/fleetops-api": "^0.7.4",
         "fleetbase/registry-bridge": "^0.4.3",
         "fleetbase/customer-portal-api": "^0.1.0",
-        "fleetbase/storefront-api": "^0.5.0",
+        "fleetbase/storefront-api": "dev-fix/secure-apn-php84 as 0.5.0",
         "fleetbase/ledger-api": "^0.1.1",
         "fleetbase/valhalla-api": "^0.1.0",
         "fleetbase/vroom-api": "^0.1.1",
@@ -120,6 +120,16 @@
             "php-http/discovery": true
         }
     },
+    "repositories": [
+        {
+            "type": "vcs",
+            "url": "https://github.com/casottileandro/core-api"
+        },
+        {
+            "type": "vcs",
+            "url": "https://github.com/casottileandro/storefront"
+        }
+    ],
     "minimum-stability": "dev",
     "prefer-stable": true
 }

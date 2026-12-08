@@ -1,0 +1,47 @@
+name: Refresh secure core lock
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lock:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: api
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, xml, gd, zip, pdo_mysql, redis, sockets, intl, bcmath, gmp, geos
+          coverage: none
+      - name: Install system libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libzip-dev libgd-dev libgeos-dev libgmp-dev libicu-dev
+      - name: Authenticate public GitHub downloads
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: composer config --global github-oauth.github.com "$TOKEN"
+      - name: Resolve upgraded core and notification dependencies
+        run: composer update -W --no-install --no-scripts --no-progress --no-interaction
+      - name: Audit resolved lock
+        run: composer audit --locked
+      - name: Install core and refresh extension locks
+        run: |
+          cp .env.example .env
+          composer install --prefer-dist --no-progress --no-interaction
+          ../.github/scripts/stack-extensions.sh refresh
+      - name: Upload proposed lock for review
+        uses: actions/upload-artifact@v4
+        with:
+          name: secure-api-composer-lock
+          path: |
+            api/composer.lock
+            api/extensions/composer.lock
+            .github/stacks/*/extensions/composer.lock
+          if-no-files-found: error
