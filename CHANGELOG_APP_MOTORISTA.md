@@ -28,3 +28,4 @@
 ## Correção do Countries — 13 de dezembro de 2026
 
 - O manifesto da API aponta para `countries` corrigido, que exige JSON5 3.1. O `api/composer.lock` ainda contém as versões antigas e precisa ser regenerado com Composer, junto dos locks de extensões e stacks, antes de instalar ou publicar. As Actions deste fork não executaram a revisão 8bb92d6d.
+- O workflow `Refresh secure core lock` passou a rodar no PR; a execução 49062053778 encontrou novos alertas em Predis 2.x. Atualizado o requisito para `predis/predis ^3.8`; a execução 49062162965 resolveu dependências, passou em `composer audit --locked` e gerou os quatro arquivos de lock. Eles foram incorporados à branch do PR (API, extensões, QA e produção). O lock da API registra JSON5 3.1.1 e Predis 3.8.0. O CI da aplicação com os arquivos incorporados ainda precisa concluir.
