@@ -38,10 +38,14 @@ final class CorePlatform
         $provide  = [];
         $conflict = [];
         $virtual  = [];
+        $requires = self::coreRequire($apiPath);
 
         foreach (self::installedPackages($apiPath) as $package) {
             $name    = strtolower((string) $package['name']);
             $version = self::constraint($package);
+            if (preg_match('/\\bas\\s+([^\\s]+)$/', (string) ($requires[$name] ?? ''), $matches)) {
+                $version .= ' || ' . $matches[1];
+            }
 
             $provide[$name]  = $version;
             $conflict[$name] = '*';
